@@ -1,0 +1,46 @@
+# Example config for item_compiler.py — copy it next to your patch files and build with:
+#     python3 item_compiler.py items.toml            (add --dry-run to only check)
+# Paths are relative to the config file. Output: item00.txt, item00.act, item00.spr (+ the pak) in [output] dir.
+
+[base]
+# Base files are read from the game paks (hpatch.* paks are ignored, so rebuilding never stacks on old output)...
+# game_dir = "/path/to/game"        # or set HAZARD_GAME_DIR instead
+# ...unless a local file is named here (UTF-8 copies of the game's Latin-1/Johab text are converted back).
+# txt = "item00.txt"
+# act = "item00.act"
+# spr = "item00.spr"
+
+[output]
+dir = "build"                       # never point this at the folder holding the base files above
+# pak = "hpatch.001"                # optional: also pack the three files (+ pak_include) into this pak
+# pak_include = ["my_monster.act", "my_monster.spr"]
+
+# auto_id_start = 309               # first id tried for id = "auto" (default: one past the highest id in use)
+
+# ----------------------------------------------------------------------------------------------------------
+# One [[item]] per item.
+#
+#   id      a number (1..499): replaces that item's row / act line if it exists, else adds it
+#           "auto" (default): the next unused id, assigned in file order (reordering renumbers them)
+#   row     everything after the id in item00.txt:
+#             <19 flag digits> <price> "<NAME|WITH|BARS>" "<[DESCRIPTION]|LINE 2>" "" <stats...> 999
+#           (name <= 41 bytes, description <= 79, <= 15 stats). Omit to keep an existing item's row.
+#   frames  the item's frames in item00.act: [ground, icon, small icon]; fewer is fine (they wrap).
+#           Each entry is
+#             309                                 an existing frame of item00.spr
+#             "items/x.png"                       a PNG appended as a new frame (same PNG -> same frame)
+#             { png = "items/x.png", anchor = [7, 7] }   ... with an explicit anchor (default: centre)
+#             { png = "items/x.png", at = 309 }   overwrite existing frame 309 with the PNG
+#   frames_from = 27   reuse another item's frames instead
+#   Omit frames / frames_from to keep an existing item's act line.
+#   PNGs: alpha < 64 transparent, 64..223 the engine's 50 % shadow, else colour (quantised to RGB565).
+#
+# Engine frame roles: 0 = lying on the ground, 1 = inventory/shop/equipment, 2 = sidebar & sharant socket.
+# ----------------------------------------------------------------------------------------------------------
+
+# A second sharant that looks like the original (id 27). The 6 in the 9th flag digit is the sharant
+# category, which is what the weapon window checks.
+[[item]]
+id = "auto"
+row = '1010000060000000000 12000 "SHARANT|II" "[SHARANT II]" "" 999'
+frames_from = 27

@@ -1,0 +1,24 @@
+# OS / Python / IDE
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+venv/
+.idea/
+
+
+# Created at run time by run.py, mcp.py and the Flask app (all next to run.py)
+/workspace/
+/output/
+/.cache/
+
+# Static build (build_static.py)
+/dist/
+/_site/
+
+# Game data never belongs in this repository: users bring their own
+*.pak
+*.PAK
+hpatch.[0-9][0-9][0-9]
+*.sav
+*.exe
